@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>AI Council | مجلس الذكاء الاصطناعي</title>
+
+<style>
+:root {
+  --bg: #0b1220;
+  --panel: #141f32;
+  --gold: #d9b76e;
+  --text: #f4f6fb;
+  --muted: #aab5c7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+}
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #26334a;
+}
+.logo { font-size: 23px; font-weight: bold; color: var(--gold); }
+button {
+  cursor: pointer;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 20px;
+  font-weight: bold;
+}
+.lang { background: #26334a; color: white; }
+.hero {
+  text-align: center;
+  padding: 85px 20px 75px;
+  background: radial-gradient(ellipse at top, #203653, var(--bg) 70%);
+}
+.hero h1 { font-size: clamp(35px, 6vw, 58px); margin: 0 0 12px; }
+.hero h1 span { color: var(--gold); }
+.hero p {
+  color: var(--muted);
+  max-width: 750px;
+  margin: 15px auto 28px;
+  font-size: 18px;
+}
+.primary {
+  background: var(--gold);
+  color: #101827;
+  font-size: 16px;
+}
+section { padding: 55px 7%; }
+.section-title {
+  text-align: center;
+  color: var(--gold);
+  font-size: 29px;
+  margin-bottom: 30px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--panel);
+  padding: 25px;
+  border: 1px solid #293750;
+  border-radius: 15px;
+}
+.card h3 { color: var(--gold); margin-top: 0; }
+.card p { color: var(--muted); }
+.icon { font-size: 30px; }
+.about {
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+  color: var(--muted);
+}
+.demo {
+  max-width: 850px;
+  margin: auto;
+  background: var(--panel);
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #293750;
+}
+textarea {
+  width: 100%;
+  min-height: 120px;
+  background: #0b1220;
+  border: 1px solid #35445d;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  font: inherit;
+  resize: vertical;
+}
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #202e43;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 1px solid #26334a;
+  color: var(--muted);
+}
+footer strong { color: var(--gold); }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">⚖ AI COUNCIL</div>
+  <button class="lang" onclick="toggleLanguage()">English / العربية</button>
+</header>
+
+<main>
+<div class="hero">
+  <h1 id="heroTitle">مجلس <span>الذكاء الاصطناعي</span></h1>
+  <p id="heroText">
+    منصة ذكية تجمع نماذج الذكاء الاصطناعي في مجلس واحد،
+    لتتعاون وتتحاور وتحلل وتقدم رؤى وتوصيات أكثر جودة.
+  </p>
+  <button class="primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})" id="heroButton">
+    اكتشف المجلس
+  </button>
+</div>
+
+<section>
+  <h2 class="section-title" id="visionTitle">رؤيتنا</h2>
+  <div class="about">
+    <p id="visionText">
+      بناء مجلس ذكاء اصطناعي متقدم تتعاون فيه النماذج المختلفة
+      بصورة ذكية ومنهجية للوصول إلى نتائج أكثر دقة وموضوعية.
+    </p>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title" id="featuresTitle">ماذا يقدم المجلس؟</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="icon">🤖</div>
+      <h3 id="f1">تعدد النماذج</h3>
+      <p id="d1">إتاحة التعاون بين نماذج ذكاء اصطناعي متعددة.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💬</div>
+      <h3 id="f2">الحوار والتحليل</h3>
+      <p id="d2">مناقشة المسائل من زوايا مختلفة وتبادل التحليلات.</p>
+    </div>
+    <div class="card">
+      <div class="icon">⚖️</div>
+      <h3 id="f3">المقارنة والتقييم</h3>
+      <p id="d3">مقارنة الإجابات وتقييم نقاط القوة والاختلاف.</p>
+    </div>
+    <div class="card">
+      <div class="icon">💡</div>
+      <h3 id="f4">النتائج والتوصيات</h3>
+      <p id="d4">إنتاج توصيات تساعد على اتخاذ قرارات أفضل.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title" id="modelsTitle">مجلس النماذج</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>AI Model 01</h3>
+      <p id="m1">نموذج للتحليل وتقديم الإجابات.</p>
+    </div>
+    <div class="card">
+      <h3>AI Model 02</h3>
+      <p id="m2">نموذج للمراجعة والنقد والمقارنة.</p>
+    </div>
+    <div class="card">
+      <h3>AI Model 03</h3>
+      <p id="m3">نموذج للتقييم وصياغة التوصيات.</p>
+    </div>
+  </div>
+</section>
+
+<section id="demo">
+  <h2 class="section-title" id="demoTitle">منطقة تجربة المجلس</h2>
+  <div class="demo">
+    <p id="demoText">اكتب موضوعاً تريد مناقشته (هذه واجهة تجريبية فقط).</p>
+    <textarea id="question" placeholder="اكتب موضوعك هنا..."></textarea>
+    <br><br>
+    <button class="primary" onclick="showDemo()" id="sendButton">عرض التجربة</button>
+    <div class="result" id="result"></div>
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title" id="goalsTitle">أهدافنا</h2>
+  <div class="cards">
+    <div class="card"><h3 id="g1">التعاون</h3><p id="gd1">جمع قدرات متعددة في بيئة واحدة.</p></div>
+    <div class="card"><h3 id="g2">الجودة</h3><p id="gd2">تحسين جودة التحليل والمخرجات.</p></div>
+    <div class="card"><h3 id="g3">الابتكار</h3><p id="gd3">تطوير طرق جديدة للتعاون بين النماذج.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>AI Council - مجلس الذكاء الاصطناعي</p>
+  <p>Founder & Project Author: <strong>المحامي علاء البندر</strong></p>
+  <p>Copyright © 2026 Alaa Albandar. All Rights Reserved.</p>
+  <p id="footerText">منصة قيد التطوير – نحو ذكاء اصطناعي تعاوني.</p>
+</footer>
+
+<script>
+let english = false;
+
+function toggleLanguage() {
+  english = !english;
+  document.documentElement.lang = english ? "en" : "ar";
+  document.documentElement.dir = english ? "ltr" : "rtl";
+
+  const translations = {
+    heroTitle: ["مجلس <span>الذكاء الاصطناعي</span>", "AI <span>Council</span>"],
+    heroText: [
+      "منصة ذكية تجمع نماذج الذكاء الاصطناعي في مجلس واحد، لتتعاون وتتحاور وتحلل وتقدم رؤى وتوصيات أكثر جودة.",
+      "An intelligent platform bringing multiple AI models together to collaborate, discuss, analyze and produce better insights and recommendations."
+    ],
+    heroButton: ["اكتشف المجلس", "Discover the Council"],
+    visionTitle: ["رؤيتنا", "Our Vision"],
+    visionText: [
+      "بناء مجلس ذكاء اصطناعي متقدم تتعاون فيه النماذج المختلفة بصورة ذكية ومنهجية للوصول إلى نتائج أكثر دقة وموضوعية.",
+      "Building an advanced AI council where different models collaborate intelligently and systematically to achieve more accurate and objective results."
+    ],
+    featuresTitle: ["ماذا يقدم المجلس؟", "What Does the Council Offer?"],
+    f1: ["تعدد النماذج", "Multiple Models"],
+    d1: ["إتاحة التعاون بين نماذج ذكاء اصطناعي متعددة.", "Enabling collaboration between multiple AI models."],
+    f2: ["الحوار والتحليل", "Discussion & Analysis"],
+    d2: ["مناقشة المسائل من زوايا مختلفة وتبادل التحليلات.", "Discussing issues from different perspectives and exchanging analysis."],
+    f3: ["المقارنة والتقييم", "Comparison & Evaluation"],
+    d3: ["مقارنة الإجابات وتقييم نقاط القوة والاختلاف.", "Comparing responses and evaluating strengths and differences."],
+    f4: ["النتائج والتوصيات", "Results & Recommendations"],
+    d4: ["إنتاج توصيات تساعد على اتخاذ قرارات أفضل.", "Producing recommendations that support better decisions."],
+    modelsTitle: ["مجلس النماذج", "The Model Council"],
+    m1: ["نموذج للتحليل وتقديم الإجابات.", "Model for analysis and responses."],
+    m2: ["نموذج للمراجعة والنقد والمقارنة.", "Model for review, critique and comparison."],
+    m3: ["نموذج للتقييم وصياغة التوصيات.", "Model for evaluation and recommendations."],
+    demoTitle: ["منطقة تجربة المجلس", "Council Demo Area"],
+    demoText: ["اكتب موضوعاً تريد مناقشته (هذه واجهة تجريبية فقط).", "Enter a topic you would like to discuss (this is a user-interface demo only)."],
+    sendButton: ["عرض التجربة", "Show Demo"],
+    goalsTitle: ["أهدافنا", "Our Objectives"],
+    g1: ["التعاون", "Collaboration"],
+    gd1: ["جمع قدرات متعددة في بيئة واحدة.", "Bringing multiple capabilities into one environment."],
+    g2: ["الجودة", "Quality"],
+    gd2: ["تحسين جودة التحليل والمخرجات.", "Improving the quality of analysis and outputs."],
+    g3: ["الابتكار", "Innovation"],
+    gd3: ["تطوير طرق جديدة للتعاون بين النماذج.", "Developing new ways for models to collaborate."],
+    footerText: ["منصة قيد التطوير – نحو ذكاء اصطناعي تعاوني.", "Platform under development – Towards collaborative AI."]
+  };
+
+  for (const id in translations) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = translations[id][english ? 1 : 0];
+  }
+
+  document.getElementById("question").placeholder =
+    english ? "Write your topic here..." : "اكتب موضوعك هنا...";
+}
+
+function showDemo() {
+  const question = document.getElementById("question").value.trim();
+  const result = document.getElementById("result");
+
+  if (!question) {
+    alert(english ? "Please enter a topic first." : "يرجى كتابة موضوع أولاً.");
+    return;
+  }
+
+  result.style.display = "block";
+  result.textContent = english
+    ? "Your topic has been entered successfully. This is a visual demonstration only. Connecting real AI models and enabling their discussions will be implemented in the next development stage."
+    : "تم إدخال موضوعك بنجاح. هذه تجربة شكلية للواجهة فقط. سيتم ربط نماذج الذكاء الاصطناعي الحقيقية وتفعيل الحوار بينها في المرحلة التقنية القادمة.";
+}
+</script>
+
+</body>
+</html>
