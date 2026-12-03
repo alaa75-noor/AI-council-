@@ -68,3 +68,20 @@ The project will be developed in progressive stages, starting with the core arch
 
 ## Project Name
 AI Council - مجلس الذكاء الاصطناعي
+---
+
+## Intellectual Property & Ownership
+## الملكية الفكرية وحقوق الملكية
+
+Project Name: AI Council – مجلس الذكاء الاصطناعي
+
+Founder & Original Project Author:
+Alaa Albandar – المحامي علاء البندر
+
+Copyright © 2026 Alaa Albandar.
+All Rights Reserved.
+
+The original project concept, identity, documentation,
+and original materials are attributed to the founder.
+
+Official Project: AI Council 
