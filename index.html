@@ -6,292 +6,395 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#101827">
 <title>AI Council | مجلس الذكاء الاصطناعي</title>
-
 <style>
 :root {
-  --bg: #0b1220;
-  --panel: #141f32;
-  --gold: #d9b76e;
-  --text: #f4f6fb;
-  --muted: #aab5c7;
+ --bg:#0b1220;--panel:#162238;--gold:#d9b76e;
+ --text:#f4f6fb;--muted:#aab5c7;--line:#34445e;
 }
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, Tahoma, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.8;
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font-family:Arial,Tahoma,sans-serif;line-height:1.8}
+header{padding:20px 6%;background:#111d30;
+border-bottom:1px solid var(--line);display:flex;
+justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo{font-size:23px;color:var(--gold);font-weight:bold}
+nav{display:flex;gap:9px;flex-wrap:wrap;padding:12px 5%;
+background:#111a2a;position:sticky;top:0;z-index:5}
+nav a{color:var(--text);text-decoration:none;padding:7px 12px;
+border-radius:7px;font-size:13px}
+nav a:hover{background:#293a55}
+.hero{text-align:center;padding:55px 15px;
+background:radial-gradient(ellipse at top,#263d5b,var(--bg) 75%)}
+h1{font-size:clamp(30px,5vw,48px);margin:0}
+h1 span,.gold{color:var(--gold)}
+.hero p{color:var(--muted);max-width:750px;margin:15px auto}
+section{padding:35px 6%;scroll-margin-top:85px}
+h2{color:var(--gold);font-size:25px;margin-top:0}
+h3{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card,.panel{background:var(--panel);border:1px solid var(--line);
+border-radius:13px;padding:20px}
+.card p,.muted{color:var(--muted)}
+.role{font-size:13px;color:var(--muted)}
+label{display:block;margin:12px 0 5px;color:var(--gold)}
+input,textarea,select{width:100%;padding:12px;
+border:1px solid var(--line);border-radius:8px;
+background:#0c1728;color:white;font:inherit}
+textarea{min-height:90px;resize:vertical}
+button{border:0;border-radius:8px;padding:11px 18px;
+cursor:pointer;font-weight:bold;margin:5px 2px}
+.primary{background:var(--gold);color:#101827}
+.secondary{background:#293b56;color:white}
+.success{background:#176c4c;color:white}
+.danger{background:#813c45;color:white}
+.result{background:#0d192b;border:1px solid var(--line);
+border-radius:10px;padding:17px;margin-top:15px}
+.hidden{display:none}
+.vote-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vote-row label{color:var(--text)}
+.stat{font-size:28px;color:var(--gold);font-weight:bold}
+footer{text-align:center;padding:30px;border-top:1px solid var(--line);
+color:var(--muted)}
+@media print{
+ body{background:white;color:black}
+ header,nav,.no-print,button{display:none!important}
+ section{padding:10px}
+ .card,.panel,.result{background:white;color:black;border:1px solid #aaa}
+ h2,h3,label{color:#333}
+ input,textarea{color:black;background:white}
 }
-header {
-  padding: 22px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #26334a;
-}
-.logo { font-size: 23px; font-weight: bold; color: var(--gold); }
-button {
-  cursor: pointer;
-  border: 0;
-  border-radius: 9px;
-  padding: 11px 20px;
-  font-weight: bold;
-}
-.lang { background: #26334a; color: white; }
-.hero {
-  text-align: center;
-  padding: 85px 20px 75px;
-  background: radial-gradient(ellipse at top, #203653, var(--bg) 70%);
-}
-.hero h1 { font-size: clamp(35px, 6vw, 58px); margin: 0 0 12px; }
-.hero h1 span { color: var(--gold); }
-.hero p {
-  color: var(--muted);
-  max-width: 750px;
-  margin: 15px auto 28px;
-  font-size: 18px;
-}
-.primary {
-  background: var(--gold);
-  color: #101827;
-  font-size: 16px;
-}
-section { padding: 55px 7%; }
-.section-title {
-  text-align: center;
-  color: var(--gold);
-  font-size: 29px;
-  margin-bottom: 30px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 18px;
-}
-.card {
-  background: var(--panel);
-  padding: 25px;
-  border: 1px solid #293750;
-  border-radius: 15px;
-}
-.card h3 { color: var(--gold); margin-top: 0; }
-.card p { color: var(--muted); }
-.icon { font-size: 30px; }
-.about {
-  max-width: 900px;
-  margin: auto;
-  text-align: center;
-  color: var(--muted);
-}
-.demo {
-  max-width: 850px;
-  margin: auto;
-  background: var(--panel);
-  padding: 28px;
-  border-radius: 16px;
-  border: 1px solid #293750;
-}
-textarea {
-  width: 100%;
-  min-height: 120px;
-  background: #0b1220;
-  border: 1px solid #35445d;
-  color: white;
-  padding: 15px;
-  border-radius: 10px;
-  font: inherit;
-  resize: vertical;
-}
-.result {
-  display: none;
-  margin-top: 20px;
-  padding: 18px;
-  border-radius: 10px;
-  background: #202e43;
-  color: var(--muted);
-}
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  border-top: 1px solid #26334a;
-  color: var(--muted);
-}
-footer strong { color: var(--gold); }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">⚖ AI COUNCIL</div>
-  <button class="lang" onclick="toggleLanguage()">English / العربية</button>
+ <div class="logo">⚖ AI COUNCIL</div>
+ <div class="muted">مجلس الذكاء الاصطناعي</div>
 </header>
 
-<main>
-<div class="hero">
-  <h1 id="heroTitle">مجلس <span>الذكاء الاصطناعي</span></h1>
-  <p id="heroText">
-    منصة ذكية تجمع نماذج الذكاء الاصطناعي في مجلس واحد،
-    لتتعاون وتتحاور وتحلل وتقدم رؤى وتوصيات أكثر جودة.
-  </p>
-  <button class="primary" onclick="document.getElementById('demo').scrollIntoView({behavior:'smooth'})" id="heroButton">
-    اكتشف المجلس
-  </button>
+<nav class="no-print">
+ <a href="#home">الرئيسية</a>
+ <a href="#structure">الهيكل الإداري</a>
+ <a href="#meeting">الجلسات</a>
+ <a href="#voting">التصويت</a>
+ <a href="#decisions">القرارات</a>
+ <a href="#records">التوثيق</a>
+</nav>
+
+<div class="hero" id="home">
+ <h1>مجلس <span>الذكاء الاصطناعي</span></h1>
+ <p>
+ منصة متعددة النماذج تجمع الذكاء الاصطناعي في بيئة إدارية
+ منظمة للتحليل والبحث والمناقشة والتصويت وإصدار القرارات.
+ </p>
+ <p class="gold">Multi-Model Intelligence • Collaborative Decision Making</p>
+ <button class="primary no-print" onclick="document.getElementById('meeting').scrollIntoView({behavior:'smooth'})">
+ إنشاء جلسة جديدة
+ </button>
 </div>
 
-<section>
-  <h2 class="section-title" id="visionTitle">رؤيتنا</h2>
-  <div class="about">
-    <p id="visionText">
-      بناء مجلس ذكاء اصطناعي متقدم تتعاون فيه النماذج المختلفة
-      بصورة ذكية ومنهجية للوصول إلى نتائج أكثر دقة وموضوعية.
-    </p>
+<section id="structure">
+ <h2>أولاً: الهيكل الإداري للمجلس</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>رئيس المجلس</h3>
+   <p>إدارة المداولات، والإشراف على التصويت، وترجيح أحد الاتجاهين عند التعادل.</p>
+   <span class="role">Chairman</span>
   </div>
+  <div class="card">
+   <h3>المدير التنفيذي</h3>
+   <p>تنسيق أعمال المجلس ومتابعة تنفيذ القرارات.</p>
+   <span class="role">Executive Director</span>
+  </div>
+  <div class="card">
+   <h3>مدير التحليل</h3>
+   <p>تحليل الموضوعات والبيانات والخيارات.</p>
+   <span class="role">Analysis Director</span>
+  </div>
+  <div class="card">
+   <h3>مدير الدراسات والبحوث</h3>
+   <p>إجراء الدراسات والبحوث والتحقق من المعلومات.</p>
+   <span class="role">Research Director</span>
+  </div>
+  <div class="card">
+   <h3>مدير التدقيق والجودة</h3>
+   <p>مراجعة المخرجات واكتشاف الأخطاء والتناقضات.</p>
+   <span class="role">Quality Director</span>
+  </div>
+  <div class="card">
+   <h3>مدير الاستراتيجية والتطوير</h3>
+   <p>تقييم البدائل ووضع الحلول والاستراتيجيات.</p>
+   <span class="role">Strategy Director</span>
+  </div>
+  <div class="card">
+   <h3>مدير إدارة المخاطر</h3>
+   <p>تحديد المخاطر والآثار المحتملة والاحتياطات.</p>
+   <span class="role">Risk Director</span>
+  </div>
+  <div class="card">
+   <h3>أمين سر المجلس</h3>
+   <p>إعداد المحاضر وتسجيل الأصوات وحفظ القرارات.</p>
+   <span class="role">Council Secretary</span>
+  </div>
+ </div>
+ <p class="muted">
+ لكل مدير اختصاص مستقل. المديرون الستة يصوتون، وأمين السر يتولى التوثيق،
+ ورئيس المجلس يتدخل بصوته المرجح عند التعادل.
+ </p>
 </section>
 
-<section>
-  <h2 class="section-title" id="featuresTitle">ماذا يقدم المجلس؟</h2>
-  <div class="cards">
-    <div class="card">
-      <div class="icon">🤖</div>
-      <h3 id="f1">تعدد النماذج</h3>
-      <p id="d1">إتاحة التعاون بين نماذج ذكاء اصطناعي متعددة.</p>
-    </div>
-    <div class="card">
-      <div class="icon">💬</div>
-      <h3 id="f2">الحوار والتحليل</h3>
-      <p id="d2">مناقشة المسائل من زوايا مختلفة وتبادل التحليلات.</p>
-    </div>
-    <div class="card">
-      <div class="icon">⚖️</div>
-      <h3 id="f3">المقارنة والتقييم</h3>
-      <p id="d3">مقارنة الإجابات وتقييم نقاط القوة والاختلاف.</p>
-    </div>
-    <div class="card">
-      <div class="icon">💡</div>
-      <h3 id="f4">النتائج والتوصيات</h3>
-      <p id="d4">إنتاج توصيات تساعد على اتخاذ قرارات أفضل.</p>
-    </div>
-  </div>
+<section id="meeting">
+ <h2>ثانياً: إنشاء جلسة المجلس</h2>
+ <div class="panel">
+  <label>رقم الجلسة</label>
+  <input id="meetingNo" placeholder="مثال: AC-M001">
+  <label>موضوع الجلسة</label>
+  <textarea id="topic" placeholder="اكتب الموضوع المراد عرضه على المجلس"></textarea>
+  <label>تاريخ الجلسة</label>
+  <input type="date" id="meetingDate">
+  <button class="primary no-print" onclick="saveMeeting()">حفظ بيانات الجلسة</button>
+  <div id="meetingStatus" class="result hidden"></div>
+ </div>
 </section>
 
-<section>
-  <h2 class="section-title" id="modelsTitle">مجلس النماذج</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>AI Model 01</h3>
-      <p id="m1">نموذج للتحليل وتقديم الإجابات.</p>
-    </div>
-    <div class="card">
-      <h3>AI Model 02</h3>
-      <p id="m2">نموذج للمراجعة والنقد والمقارنة.</p>
-    </div>
-    <div class="card">
-      <h3>AI Model 03</h3>
-      <p id="m3">نموذج للتقييم وصياغة التوصيات.</p>
-    </div>
-  </div>
+<section id="voting">
+ <h2>ثالثاً: نظام التصويت</h2>
+ <div class="panel">
+  <p class="muted">
+   يملك كل مدير من المديرين الستة صوتاً واحداً.
+   لا يصوت أمين السر، ويحتفظ رئيس المجلس بصلاحية الترجيح عند التعادل.
+  </p>
+  <div id="votes"></div>
+  <label>موقف رئيس المجلس عند حدوث التعادل</label>
+  <select id="chairVote">
+   <option value="">لم يحدد بعد</option>
+   <option value="yes">ترجيح الموافقة</option>
+   <option value="no">ترجيح الرفض</option>
+  </select>
+  <button class="primary no-print" onclick="calculateVote()">احتساب نتيجة التصويت</button>
+  <div id="voteResult" class="result hidden"></div>
+ </div>
 </section>
 
-<section id="demo">
-  <h2 class="section-title" id="demoTitle">منطقة تجربة المجلس</h2>
-  <div class="demo">
-    <p id="demoText">اكتب موضوعاً تريد مناقشته (هذه واجهة تجريبية فقط).</p>
-    <textarea id="question" placeholder="اكتب موضوعك هنا..."></textarea>
-    <br><br>
-    <button class="primary" onclick="showDemo()" id="sendButton">عرض التجربة</button>
-    <div class="result" id="result"></div>
-  </div>
+<section id="decisions">
+ <h2>رابعاً: القرار الأصلي والرأي المخالف</h2>
+ <div class="panel">
+  <label>منطوق القرار الأصلي</label>
+  <textarea id="decisionText" placeholder="يكتب هنا القرار الذي اعتمده المجلس"></textarea>
+  <label>أسباب القرار وحيثياته</label>
+  <textarea id="decisionReasons" placeholder="توضيح أسباب اعتماد القرار"></textarea>
+  <label>الرأي المخالف - إن وجد</label>
+  <textarea id="dissent" placeholder="يكتب هنا الرأي المخالف وأسبابه والبديل المقترح"></textarea>
+  <p class="muted">
+   يرفق الرأي المخالف في نهاية القرار الأصلي مباشرة، دون رقم مستقل،
+   ودون أن يصبح جزءاً من منطوق القرار المعتمد.
+  </p>
+  <button class="primary no-print" onclick="previewDecision()">معاينة القرار</button>
+  <div id="decisionPreview" class="result hidden"></div>
+ </div>
 </section>
 
-<section>
-  <h2 class="section-title" id="goalsTitle">أهدافنا</h2>
-  <div class="cards">
-    <div class="card"><h3 id="g1">التعاون</h3><p id="gd1">جمع قدرات متعددة في بيئة واحدة.</p></div>
-    <div class="card"><h3 id="g2">الجودة</h3><p id="gd2">تحسين جودة التحليل والمخرجات.</p></div>
-    <div class="card"><h3 id="g3">الابتكار</h3><p id="gd3">تطوير طرق جديدة للتعاون بين النماذج.</p></div>
-  </div>
+<section id="records">
+ <h2>خامساً: سجل التوثيق المستقل</h2>
+ <div class="panel">
+  <label>رقم القرار</label>
+  <input id="recordNo" placeholder="مثال: AC-001">
+  <label>محضر المداولات</label>
+  <textarea id="minutes" placeholder="تسجيل ما دار في الجلسة من مناقشات"></textarea>
+  <label>ملاحظات أمين السر</label>
+  <textarea id="secretaryNotes" placeholder="ملاحظات التوثيق والمرفقات"></textarea>
+  <button class="primary no-print" onclick="saveRecord()">حفظ سجل القرار</button>
+  <button class="secondary no-print" onclick="printDecision()">طباعة القرار</button>
+  <div id="recordStatus" class="result hidden"></div>
+ </div>
+ <h3>السجلات المحفوظة على هذا الجهاز</h3>
+ <div id="savedRecords" class="result">لا توجد سجلات محفوظة بعد.</div>
 </section>
-</main>
 
 <footer>
-  <p>AI Council - مجلس الذكاء الاصطناعي</p>
-  <p>Founder & Project Author: <strong>المحامي علاء البندر</strong></p>
-  <p>Copyright © 2026 Alaa Albandar. All Rights Reserved.</p>
-  <p id="footerText">منصة قيد التطوير – نحو ذكاء اصطناعي تعاوني.</p>
+ <p>AI COUNCIL | مجلس الذكاء الاصطناعي</p>
+ <p>Founder & Project Author: المحامي علاء البندر</p>
+ <p>Copyright © 2026 Alaa Albandar</p>
+ <p>منصة قيد التطوير</p>
 </footer>
 
 <script>
-let english = false;
+const managers = [
+ "المدير التنفيذي",
+ "مدير التحليل",
+ "مدير الدراسات والبحوث",
+ "مدير التدقيق والجودة",
+ "مدير الاستراتيجية والتطوير",
+ "مدير إدارة المخاطر"
+];
 
-function toggleLanguage() {
-  english = !english;
-  document.documentElement.lang = english ? "en" : "ar";
-  document.documentElement.dir = english ? "ltr" : "rtl";
+let finalVote = null;
 
-  const translations = {
-    heroTitle: ["مجلس <span>الذكاء الاصطناعي</span>", "AI <span>Council</span>"],
-    heroText: [
-      "منصة ذكية تجمع نماذج الذكاء الاصطناعي في مجلس واحد، لتتعاون وتتحاور وتحلل وتقدم رؤى وتوصيات أكثر جودة.",
-      "An intelligent platform bringing multiple AI models together to collaborate, discuss, analyze and produce better insights and recommendations."
-    ],
-    heroButton: ["اكتشف المجلس", "Discover the Council"],
-    visionTitle: ["رؤيتنا", "Our Vision"],
-    visionText: [
-      "بناء مجلس ذكاء اصطناعي متقدم تتعاون فيه النماذج المختلفة بصورة ذكية ومنهجية للوصول إلى نتائج أكثر دقة وموضوعية.",
-      "Building an advanced AI council where different models collaborate intelligently and systematically to achieve more accurate and objective results."
-    ],
-    featuresTitle: ["ماذا يقدم المجلس؟", "What Does the Council Offer?"],
-    f1: ["تعدد النماذج", "Multiple Models"],
-    d1: ["إتاحة التعاون بين نماذج ذكاء اصطناعي متعددة.", "Enabling collaboration between multiple AI models."],
-    f2: ["الحوار والتحليل", "Discussion & Analysis"],
-    d2: ["مناقشة المسائل من زوايا مختلفة وتبادل التحليلات.", "Discussing issues from different perspectives and exchanging analysis."],
-    f3: ["المقارنة والتقييم", "Comparison & Evaluation"],
-    d3: ["مقارنة الإجابات وتقييم نقاط القوة والاختلاف.", "Comparing responses and evaluating strengths and differences."],
-    f4: ["النتائج والتوصيات", "Results & Recommendations"],
-    d4: ["إنتاج توصيات تساعد على اتخاذ قرارات أفضل.", "Producing recommendations that support better decisions."],
-    modelsTitle: ["مجلس النماذج", "The Model Council"],
-    m1: ["نموذج للتحليل وتقديم الإجابات.", "Model for analysis and responses."],
-    m2: ["نموذج للمراجعة والنقد والمقارنة.", "Model for review, critique and comparison."],
-    m3: ["نموذج للتقييم وصياغة التوصيات.", "Model for evaluation and recommendations."],
-    demoTitle: ["منطقة تجربة المجلس", "Council Demo Area"],
-    demoText: ["اكتب موضوعاً تريد مناقشته (هذه واجهة تجريبية فقط).", "Enter a topic you would like to discuss (this is a user-interface demo only)."],
-    sendButton: ["عرض التجربة", "Show Demo"],
-    goalsTitle: ["أهدافنا", "Our Objectives"],
-    g1: ["التعاون", "Collaboration"],
-    gd1: ["جمع قدرات متعددة في بيئة واحدة.", "Bringing multiple capabilities into one environment."],
-    g2: ["الجودة", "Quality"],
-    gd2: ["تحسين جودة التحليل والمخرجات.", "Improving the quality of analysis and outputs."],
-    g3: ["الابتكار", "Innovation"],
-    gd3: ["تطوير طرق جديدة للتعاون بين النماذج.", "Developing new ways for models to collaborate."],
-    footerText: ["منصة قيد التطوير – نحو ذكاء اصطناعي تعاوني.", "Platform under development – Towards collaborative AI."]
-  };
+function buildVotes(){
+ const area = document.getElementById("votes");
+ area.innerHTML = "";
+ managers.forEach((name,i)=>{
+  area.innerHTML += `
+   <div class="card" style="margin-bottom:12px">
+    <strong>${name}</strong>
+    <div class="vote-row">
+     <label><input type="radio" name="vote${i}" value="yes"> موافق</label>
+     <label><input type="radio" name="vote${i}" value="no"> معارض</label>
+     <label><input type="radio" name="vote${i}" value="abstain"> ممتنع</label>
+    </div>
+   </div>`;
+ });
+}
+buildVotes();
 
-  for (const id in translations) {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = translations[id][english ? 1 : 0];
-  }
-
-  document.getElementById("question").placeholder =
-    english ? "Write your topic here..." : "اكتب موضوعك هنا...";
+function saveMeeting(){
+ const data={
+  no:document.getElementById("meetingNo").value,
+  topic:document.getElementById("topic").value,
+  date:document.getElementById("meetingDate").value
+ };
+ if(!data.topic.trim()){
+  alert("يرجى إدخال موضوع الجلسة");
+  return;
+ }
+ localStorage.setItem("acMeeting",JSON.stringify(data));
+ show("meetingStatus","تم حفظ بيانات الجلسة على هذا الجهاز.");
 }
 
-function showDemo() {
-  const question = document.getElementById("question").value.trim();
-  const result = document.getElementById("result");
+function calculateVote(){
+ let yes=0,no=0,abstain=0,missing=0;
+ managers.forEach((m,i)=>{
+  const selected=document.querySelector('input[name="vote'+i+'"]:checked');
+  if(!selected){missing++;return}
+  if(selected.value==="yes")yes++;
+  else if(selected.value==="no")no++;
+  else abstain++;
+ });
 
-  if (!question) {
-    alert(english ? "Please enter a topic first." : "يرجى كتابة موضوع أولاً.");
-    return;
+ if(missing>0){
+  alert("يجب تسجيل موقف جميع المديرين الستة قبل اعتماد نتيجة التصويت.");
+  return;
+ }
+ let outcome="";
+ let tie="";
+ if(yes>no) outcome="موافقة بالأغلبية";
+ else if(no>yes) outcome="رفض بالأغلبية";
+ else {
+  const chair=document.getElementById("chairVote").value;
+  if(!chair){
+   show("voteResult","حدث تعادل. يجب على رئيس المجلس تحديد صوته المرجح.");
+   finalVote=null;
+   return;
   }
+  outcome=chair==="yes"?"موافقة بصوت الرئيس المرجح":"رفض بصوت الرئيس المرجح";
+  tie="تدخل رئيس المجلس لترجيح أحد الاتجاهين بسبب تعادل الأصوات.";
+ }
+ finalVote={yes,no,abstain,outcome,tie};
+ show("voteResult",
+  `<h3>نتيجة التصويت</h3>
+   الموافقة: ${yes} | الرفض: ${no} | الامتناع: ${abstain}
+   <h3>${outcome}</h3>${tie}`);
+}
 
-  result.style.display = "block";
-  result.textContent = english
-    ? "Your topic has been entered successfully. This is a visual demonstration only. Connecting real AI models and enabling their discussions will be implemented in the next development stage."
-    : "تم إدخال موضوعك بنجاح. هذه تجربة شكلية للواجهة فقط. سيتم ربط نماذج الذكاء الاصطناعي الحقيقية وتفعيل الحوار بينها في المرحلة التقنية القادمة.";
+function previewDecision(){
+ if(!finalVote){
+  alert("يرجى احتساب نتيجة التصويت أولاً.");
+  return;
+ }
+ const original=document.getElementById("decisionText").value.trim();
+ if(!original){
+  alert("يرجى كتابة القرار الأصلي.");
+  return;
+ }
+ const reasons=document.getElementById("decisionReasons").value.trim();
+ const dissent=document.getElementById("dissent").value.trim();
+ const html=`
+  <h2>قرار مجلس الذكاء الاصطناعي</h2>
+  <h3>القرار الأصلي</h3>
+  <p>${escapeHTML(original)}</p>
+  <h3>الأسباب والحيثيات</h3>
+  <p>${escapeHTML(reasons||"لم تسجل أسباب إضافية.")}</p>
+  <h3>نتيجة التصويت</h3>
+  <p>موافقة: ${finalVote.yes}، رفض: ${finalVote.no}، امتناع: ${finalVote.abstain}</p>
+  <p><strong>${escapeHTML(finalVote.outcome)}</strong></p>
+  ${finalVote.tie?`<p>${escapeHTML(finalVote.tie)}</p>`:""}
+  ${dissent?`<hr><h3>الرأي المخالف</h3><p>${escapeHTML(dissent)}</p>`:""}
+ `;
+ document.getElementById("decisionPreview").innerHTML=html;
+ document.getElementById("decisionPreview").classList.remove("hidden");
+}
+
+function saveRecord(){
+ if(!finalVote){
+  alert("يجب احتساب التصويت أولاً.");
+  return;
+ }
+ const decision=document.getElementById("decisionText").value.trim();
+ if(!decision){
+  alert("يرجى كتابة القرار الأصلي.");
+  return;
+ }
+ const meeting=JSON.parse(localStorage.getItem("acMeeting")||"{}");
+ const record={
+  no:document.getElementById("recordNo").value,
+  topic:meeting.topic||"",
+  date:meeting.date||"",
+  decision:decision,
+  reasons:document.getElementById("decisionReasons").value,
+  dissent:document.getElementById("dissent").value,
+  vote:finalVote,
+  minutes:document.getElementById("minutes").value,
+  notes:document.getElementById("secretaryNotes").value,
+  savedAt:new Date().toLocaleString("ar")
+ };
+ let records=JSON.parse(localStorage.getItem("acRecords")||"[]");
+ records.push(record);
+ localStorage.setItem("acRecords",JSON.stringify(records));
+ show("recordStatus","تم حفظ القرار وسجل توثيقه على هذا الجهاز.");
+ displayRecords();
+}
+
+function displayRecords(){
+ const records=JSON.parse(localStorage.getItem("acRecords")||"[]");
+ const area=document.getElementById("savedRecords");
+ if(!records.length){area.textContent="لا توجد سجلات محفوظة بعد.";return}
+ area.innerHTML=records.map(r=>
+  `<div class="card">
+   <strong>${escapeHTML(r.no||"قرار بلا رقم")}</strong>
+   <p>${escapeHTML(r.topic)}</p>
+   <p>${escapeHTML(r.vote.outcome)}</p>
+   <small>${escapeHTML(r.savedAt)}</small>
+  </div>`).join("");
+}
+
+function show(id,message){
+ const el=document.getElementById(id);
+ el.innerHTML=message;
+ el.classList.remove("hidden");
+}
+
+function escapeHTML(value){
+ return String(value||"").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function printDecision(){
+ if(!finalVote){
+  alert("يرجى احتساب التصويت أولاً.");
+  return;
+ }
+ previewDecision();
+ window.print();
+}
+
+displayRecords();
+const savedMeeting=JSON.parse(localStorage.getItem("acMeeting")||"null");
+if(savedMeeting){
+ document.getElementById("meetingNo").value=savedMeeting.no||"";
+ document.getElementById("topic").value=savedMeeting.topic||"";
+ document.getElementById("meetingDate").value=savedMeeting.date||"";
 }
 </script>
-
 </body>
 </html>
